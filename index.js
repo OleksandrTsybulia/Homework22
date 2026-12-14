@@ -118,7 +118,9 @@ const employeesSkills = employees.every(
 );
 console.log(employeesSkills);
 
-const employeesExperience = employees.some(({ experience }) => experience > 5);
+const employeesExperience = employees.some(
+  (employee) => employee.experience > 5 && !employee.isActive,
+);
 console.log(employeesExperience);
 
 /*2. Робота з масивами (flatMap(), flat(), map() та join())*/
@@ -143,7 +145,7 @@ const employeesDescript = employees.map((employee) => {
 console.log(employeesDescript);
 
 const workersSkills = employees.map(({ skills }) => skills);
-console.log(workersSkills.flat(Infinity));
+console.log(workersSkills.flat(1));
 
 /*3. Пошук (findIndex())*/
 
@@ -169,7 +171,7 @@ const alphabet = employees.toSorted((a, b) => a.name.localeCompare(b.name));
 console.log(alphabet);
 
 const experienceDiff = employees.toSorted(
-  (a, b) => b.experience - a.experience,
+  (a, b) => a.experience - b.experience,
 );
 console.log(experienceDiff);
 
